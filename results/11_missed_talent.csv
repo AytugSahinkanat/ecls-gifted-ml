@@ -1,0 +1,13 @@
+attribute,group,children,high_achievers,high_achiever_rate,in_program_share,missed_share
+poverty,>=200% poverty,3537,828,0.2341,0.4783,0.5217
+poverty,100-199% poverty,1467,159,0.1084,0.4969,0.5031
+poverty,Below poverty,1652,82,0.0496,0.4512,0.5488
+poverty,Missing,1671,134,0.0802,0.4627,0.5373
+race,White,4127,793,0.1921,0.459,0.541
+race,Black,805,26,0.0323,0.6154,0.3846
+race,Hispanic,2409,148,0.0614,0.527,0.473
+race,Asian,531,144,0.2712,0.5,0.5
+race,Two or more,323,73,0.226,0.5205,0.4795
+race,Other,125,17,0.136,0.3529,0.6471
+sex,Male,4268,643,0.1507,0.4806,0.5194
+sex,Female,4049,560,0.1383,0.4732,0.5268

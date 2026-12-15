@@ -37,6 +37,12 @@ python3 -m venv .venv
 .venv/bin/python src/05_fairness_audit.py  # group TPR/FPR/selection gaps, models without race/sex
 .venv/bin/python src/06_shap_analysis.py   # out-of-fold SHAP importance (gradient boosting)
 .venv/bin/python src/07_fairness_mitigation.py  # group thresholds / context norms vs. one cut-off
+
+# Robustness checks
+.venv/bin/python src/08_survey_weights.py   # survey-weighted accuracy and fairness (design-based CIs)
+.venv/bin/python src/09_sensitivity.py      # seat-share sensitivity, race x poverty cells
+.venv/bin/python src/10_tuning.py           # nested hyperparameter tuning (~3 min)
+.venv/bin/python src/11_alternative_label.py  # achievement-based label, "missed talent"
 ```
 
 Shared feature lists, preprocessing, folds and metrics live in `src/modeling.py`, so
