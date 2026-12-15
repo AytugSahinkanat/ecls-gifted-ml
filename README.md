@@ -32,6 +32,7 @@ python3 -m venv .venv
 ```bash
 .venv/bin/python src/01_parse_layout.py   # download data, parse the record layout
 .venv/bin/python src/02_prepare_data.py   # build the modeling dataset
+.venv/bin/python src/03_train_models.py   # baseline + ML models, school-grouped 5-fold CV
 ```
 
 ## Layout
