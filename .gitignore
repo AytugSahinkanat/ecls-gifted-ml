@@ -11,3 +11,6 @@ __pycache__/
 
 # system
 .DS_Store
+
+# generated reports (rebuilt by src/14_report_figures.py and src/15_build_report.py)
+report/
