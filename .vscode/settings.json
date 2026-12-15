@@ -1,0 +1,19 @@
+{
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python",
+  "python.terminal.activateEnvironment": true,
+  "jupyter.notebookFileRoot": "${workspaceFolder}",
+  "files.exclude": {
+    "**/__pycache__": true,
+    ".venv": true
+  },
+  "files.watcherExclude": {
+    "**/veri/**": true,
+    "**/.venv/**": true
+  },
+  "search.exclude": {
+    "veri/**": true
+  },
+  "[python]": {
+    "editor.rulers": [100]
+  }
+}

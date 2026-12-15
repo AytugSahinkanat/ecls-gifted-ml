@@ -2,8 +2,8 @@ pypdf
 pandas
 numpy
 scikit-learn
-lightgbm
 torch
 shap
 matplotlib
 python-docx
+ipykernel
