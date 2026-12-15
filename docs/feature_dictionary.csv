@@ -1,0 +1,66 @@
+variable,type,measure,nces_label
+X1KAGE_R,static_numeric,,X1 CHILD ASSESSMENT AGE(MNTHS)-REV
+X12SESL,static_numeric,,X12 CONTINUOUS SES MEASURE
+X2FLCH2_I,static_numeric,,X2 PCT FREE LNCH ELIG STUDENTS (IMPUTED)
+X2KRCETH,static_numeric,,X2 PERCENT NONWHITE STUDENTS IN SCHOOL
+X1DCCSTOT,static_numeric,,X1 CARD SORT COMBINED SCORE
+X2DCCSTOT,static_numeric,,X2 CARD SORT COMBINED SCORE
+X4DCCSTOT,static_numeric,,X4 CARD SORT COMBINED SCORE
+X_CHSEX_R,static_categorical,,CHILD COMPOSITE SEX - REVISED
+X_RACETH_R,static_categorical,,CHILD RACE PARENT AND SCHL REPORT - REV
+X2POVTY,static_categorical,,X12 POVERTY LEVEL
+X12PAR1ED_I,static_categorical,,X12 PARENT 1 EDUCATION LEVEL (IMPUTED)
+X12LANGST,static_categorical,,X12 HOME LANGUAGE OF CHILD
+X1PUBPRI,static_categorical,,X1 PUBLIC OR PRIVATE SCHOOL
+X1LOCALE,static_categorical,,X1 LOCATION TYPE OF SCHOOL
+X2DISABL,static_categorical,,X2 CHILD HAS DISABILITY PARENT REPORT
+X1RTHETK5,time_varying,reading_theta@wave1,X1 READING THETA-K5 DATA FILE
+X2RTHETK5,time_varying,reading_theta@wave2,X2 READING THETA-K5 DATA FILE
+X4RTHETK5,time_varying,reading_theta@wave4,X4 READING THETA-K5 DATA FILE
+X6RTHETK5,time_varying,reading_theta@wave6,X6 READING THETA-K5 DATA FILE
+X1MTHETK5,time_varying,math_theta@wave1,X1 MATH THETA-K5 DATA FILE
+X2MTHETK5,time_varying,math_theta@wave2,X2 MATH THETA-K5 DATA FILE
+X4MTHETK5,time_varying,math_theta@wave4,X4 MATH THETA-K5 DATA FILE
+X6MTHETK5,time_varying,math_theta@wave6,X6 MATH THETA-K5 DATA FILE
+X2STHETK5,time_varying,science_theta@wave2,X2 SCIENCE THETA-K5 DATA FILE
+X4STHETK5,time_varying,science_theta@wave4,X4 SCIENCE THETA-K5 DATA FILE
+X6STHETK5,time_varying,science_theta@wave6,X6 SCIENCE THETA-K5 DATA FILE
+X1NRWABL,time_varying,working_memory@wave1,X1 NUMBERS REVERSED W-ABILITY SCORE
+X2NRWABL,time_varying,working_memory@wave2,X2 NUMBERS REVERSED W-ABILITY SCORE
+X4NRWABL,time_varying,working_memory@wave4,X4 NUMBERS REVERSED W-ABILITY SCORE
+X6NRWABL,time_varying,working_memory@wave6,X6 NUMBERS REVERSED W-ABILITY SCORE
+X1TCHAPP,time_varying,teacher_approaches_to_learning@wave1,X1 TEACHER REPORT APPROACHES TO LEARNING
+X2TCHAPP,time_varying,teacher_approaches_to_learning@wave2,X2 TEACHER REPORT APPROACHES TO LEARNING
+X4TCHAPP,time_varying,teacher_approaches_to_learning@wave4,X4 TEACHER REPORT APPROACHES TO LEARNING
+X6TCHAPP,time_varying,teacher_approaches_to_learning@wave6,X6 TEACHER REPORT APPROACHES TO LEARNING
+X1TCHCON,time_varying,teacher_self_control@wave1,X1 TEACHER REPORT SELF-CONTROL
+X2TCHCON,time_varying,teacher_self_control@wave2,X2 TEACHER REPORT SELF-CONTROL
+X4TCHCON,time_varying,teacher_self_control@wave4,X4 TEACHER REPORT SELF-CONTROL
+X6TCHCON,time_varying,teacher_self_control@wave6,X6 TEACHER REPORT SELF-CONTROL
+X1TCHPER,time_varying,teacher_interpersonal@wave1,X1 TEACHER REPORT INTERPERSONAL
+X2TCHPER,time_varying,teacher_interpersonal@wave2,X2 TEACHER REPORT INTERPERSONAL
+X4TCHPER,time_varying,teacher_interpersonal@wave4,X4 TEACHER REPORT INTERPERSONAL
+X6TCHPER,time_varying,teacher_interpersonal@wave6,X6 TEACHER REPORT INTERPERSONAL
+X1TCHEXT,time_varying,teacher_externalizing@wave1,X1 TEACHER REPORT EXTERN PROB BEHAVIORS
+X2TCHEXT,time_varying,teacher_externalizing@wave2,X2 TEACHER REPORT EXTERN PROB BEHAVIORS
+X4TCHEXT,time_varying,teacher_externalizing@wave4,X4 TEACHER REPORT EXTERN PROB BEHAVIORS
+X6TCHEXT,time_varying,teacher_externalizing@wave6,X6 TEACHER REPORT EXTERN PROB BEHAVIORS
+X1TCHINT,time_varying,teacher_internalizing@wave1,X1 TEACHER REPORT INTERN PROB BEHAVIORS
+X2TCHINT,time_varying,teacher_internalizing@wave2,X2 TEACHER REPORT INTERN PROB BEHAVIORS
+X4TCHINT,time_varying,teacher_internalizing@wave4,X4 TEACHER REPORT INTERN PROB BEHAVIORS
+X6TCHINT,time_varying,teacher_internalizing@wave6,X6 TEACHER REPORT INTERN PROB BEHAVIORS
+X1ATTNFS,time_varying,teacher_attentional_focus@wave1,X1 TEACHER REPORT ATTENTIONAL FOCUS
+X2ATTNFS,time_varying,teacher_attentional_focus@wave2,X2 TEACHER REPORT ATTENTIONAL FOCUS
+X4ATTNFS,time_varying,teacher_attentional_focus@wave4,X4 TEACHER REPORT ATTENTIONAL FOCUS
+X1INBCNT,time_varying,teacher_inhibitory_control@wave1,X1 TEACHER REPORT INHIBITORY CONTROL
+X2INBCNT,time_varying,teacher_inhibitory_control@wave2,X2 TEACHER REPORT INHIBITORY CONTROL
+X4INBCNT,time_varying,teacher_inhibitory_control@wave4,X4 TEACHER REPORT INHIBITORY CONTROL
+X1PRNAPP,time_varying,parent_approaches_to_learning@wave1,X1 PARENT REPORT APPROACHES TO LEARNING
+X2PRNAPP,time_varying,parent_approaches_to_learning@wave2,X2 PARENT REPORT APPROACHES TO LEARNING
+X4PRNAPP,time_varying,parent_approaches_to_learning@wave4,X4 PARENT REPORT APPROACHES TO LEARNING
+X1PRNCON,time_varying,parent_self_control@wave1,X1 PARENT REPORT SELF-CONTROL
+X2PRNCON,time_varying,parent_self_control@wave2,X2 PARENT REPORT SELF-CONTROL
+X4PRNCON,time_varying,parent_self_control@wave4,X4 PARENT REPORT SELF-CONTROL
+X1PRNSOC,time_varying,parent_social_interaction@wave1,X1 PARENT REPORT SOCIAL INTERACTION
+X2PRNSOC,time_varying,parent_social_interaction@wave2,X2 PARENT REPORT SOCIAL INTERACTION
+X4PRNSOC,time_varying,parent_social_interaction@wave4,X4 PARENT REPORT SOCIAL INTERACTION

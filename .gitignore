@@ -1,11 +1,7 @@
-# veri (NCES'ten yeniden üretilir)
-veri/
+# data (rebuilt from NCES)
+data/
 *.zip
 *.dat
-
-# eski keşif dosyaları
-ecls_k2011_gifted_altkume.csv
-kod/
 
 # python
 .venv/
@@ -13,5 +9,5 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 
-# sistem
+# system
 .DS_Store

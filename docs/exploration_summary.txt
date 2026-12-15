@@ -1,0 +1,25 @@
+== Any gifted program (reading | math | no specific focus), unweighted ==
+Grade 1 (2012): observed=13423, gifted=585, rate=4.4%
+Grade 2 (2013): observed=12564, gifted=837, rate=6.7%
+Grade 3 (2014): observed=11862, gifted=1178, rate=9.9%
+Grade 4 (2015): observed=11061, gifted=1279, rate=11.6%
+Grade 5 (2016): observed=10420, gifted=1356, rate=13.0%
+Observed in at least one wave: 14805, gifted at least once: 2535 (17.1%)
+Observed in all 5 waves: 8451, of which gifted at least once: 1839
+Grade 5, school OFFERS a program (S9GIFNOG=0): n=8416, gifted=1215 (14.4%)
+Grade 5, school does NOT offer a program (S9GIFNOG=1): n=1524, gifted=63
+-- Race (grade 5, schools with a program) --
+  White: n=4168, gifted=662, rate=15.9%
+  Hispanic: n=2434, gifted=294, rate=12.1%
+  Two or more races: n=327, gifted=57, rate=17.4%
+  Asian: n=534, gifted=112, rate=21.0%
+  Black: n=819, gifted=74, rate=9.0%
+  Other: n=126, gifted=16, rate=12.7%
+-- Poverty (grade 5, schools with a program) --
+  100-199% of poverty line: n=1484, gifted=190, rate=12.8%
+  Below poverty line: n=1680, gifted=140, rate=8.3%
+  >=200% of poverty line: n=3560, gifted=697, rate=19.6%
+-- Sex (grade 5, schools with a program) --
+  Male: n=4327, gifted=590, rate=13.6%
+  Female: n=4079, gifted=625, rate=15.3%
+Grade-5 label + school offers program + K and grade-5 math scores observed: 8183

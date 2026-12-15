@@ -7,11 +7,11 @@
     ".venv": true
   },
   "files.watcherExclude": {
-    "**/veri/**": true,
+    "**/data/**": true,
     "**/.venv/**": true
   },
   "search.exclude": {
-    "veri/**": true
+    "data/**": true
   },
   "[python]": {
     "editor.rulers": [100]
