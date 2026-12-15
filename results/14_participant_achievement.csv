@@ -1,0 +1,8 @@
+attribute,group,achievement_gifted,achievement_not_gifted
+race,White,0.918,0.1011
+race,Black,0.4952,-0.5548
+race,Hispanic,0.5006,-0.4532
+race,Asian,0.9492,0.2238
+poverty,>=200% poverty,0.9671,0.2222
+poverty,100-199% poverty,0.6278,-0.1899
+poverty,Below poverty,0.4163,-0.5906

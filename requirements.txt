@@ -2,6 +2,7 @@ pypdf
 pandas
 numpy
 scikit-learn
+statsmodels
 torch
 shap
 matplotlib
