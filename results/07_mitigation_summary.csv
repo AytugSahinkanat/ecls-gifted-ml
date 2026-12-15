@@ -1,0 +1,9 @@
+model,strategy,selected_share,gifted_found,tpr,precision,tpr_gap_below_poverty,tpr_gap_black,tpr_gap_hispanic
+lr_full,single_threshold,0.1444,639,0.5259,0.5259,-0.3126,-0.191,-0.0967
+lr_full,equal_tpr_poverty,0.1462,608,0.5004,0.4943,-0.0122,-0.1277,-0.0299
+lr_full,equal_tpr_race,0.1456,630,0.5185,0.5143,-0.2497,0.0149,0.0015
+lr_full,context_norms,0.1444,630,0.5185,0.5185,-0.2654,-0.1444,-0.0635
+gru_static,single_threshold,0.1444,639,0.5259,0.5259,-0.3541,-0.1535,-0.161
+gru_static,equal_tpr_poverty,0.1441,608,0.5004,0.5012,0.0079,-0.03,-0.071
+gru_static,equal_tpr_race,0.1473,632,0.5202,0.5097,-0.3026,0.0074,-0.0094
+gru_static,context_norms,0.1444,631,0.5193,0.5193,-0.2969,-0.1474,-0.1141

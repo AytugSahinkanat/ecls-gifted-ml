@@ -1,0 +1,66 @@
+variable,mean_abs_shap,label,group,share
+X6RTHETK5,0.33951,reading_theta @grade 2,achievement scores,0.11265
+X6MTHETK5,0.26666,math_theta @grade 2,achievement scores,0.08847
+X4RTHETK5,0.2641,reading_theta @grade 1,achievement scores,0.08763
+X2KRCETH,0.2464,school % non-white,school context,0.08175
+X6STHETK5,0.18695,science_theta @grade 2,achievement scores,0.06203
+X4MTHETK5,0.18597,math_theta @grade 1,achievement scores,0.0617
+X2FLCH2_I,0.17172,school % free lunch,school context,0.05698
+X2MTHETK5,0.12899,math_theta @spring K,achievement scores,0.0428
+X6TCHAPP,0.1221,teacher_approaches_to_learning @grade 2,teacher ratings,0.04051
+X1KAGE_R,0.08384,age at K entry (months),child age,0.02782
+X1MTHETK5,0.05252,math_theta @fall K,achievement scores,0.01742
+X4TCHAPP,0.04779,teacher_approaches_to_learning @grade 1,teacher ratings,0.01586
+X12SESL,0.04379,family SES,family SES & home,0.01453
+X6TCHINT,0.03761,teacher_internalizing @grade 2,teacher ratings,0.01248
+X2ATTNFS,0.03498,teacher_attentional_focus @spring K,teacher ratings,0.01161
+X2INBCNT,0.03448,teacher_inhibitory_control @spring K,teacher ratings,0.01144
+X4PRNAPP,0.03404,parent_approaches_to_learning @grade 1,parent ratings,0.01129
+X1RTHETK5,0.03266,reading_theta @fall K,achievement scores,0.01084
+X4STHETK5,0.03192,science_theta @grade 1,achievement scores,0.01059
+X1LOCALE,0.03145,school locale,school context,0.01043
+X4NRWABL,0.03118,working_memory @grade 1,executive function,0.01035
+X4ATTNFS,0.02905,teacher_attentional_focus @grade 1,teacher ratings,0.00964
+X2RTHETK5,0.02752,reading_theta @spring K,achievement scores,0.00913
+X12PAR1ED_I,0.02661,parent education,family SES & home,0.00883
+X6NRWABL,0.02632,working_memory @grade 2,executive function,0.00873
+X1TCHAPP,0.02433,teacher_approaches_to_learning @fall K,teacher ratings,0.00807
+X1PUBPRI,0.02226,public/private school,school context,0.00738
+X2STHETK5,0.02081,science_theta @spring K,achievement scores,0.00691
+X4INBCNT,0.01853,teacher_inhibitory_control @grade 1,teacher ratings,0.00615
+X1TCHCON,0.01816,teacher_self_control @fall K,teacher ratings,0.00602
+X4PRNCON,0.01807,parent_self_control @grade 1,parent ratings,0.006
+X1INBCNT,0.01755,teacher_inhibitory_control @fall K,teacher ratings,0.00582
+X1TCHPER,0.01676,teacher_interpersonal @fall K,teacher ratings,0.00556
+X1TCHEXT,0.01654,teacher_externalizing @fall K,teacher ratings,0.00549
+X4TCHCON,0.01575,teacher_self_control @grade 1,teacher ratings,0.00523
+X4TCHINT,0.01526,teacher_internalizing @grade 1,teacher ratings,0.00506
+X_RACETH_R,0.01428,race/ethnicity,"demographics (race, sex)",0.00474
+X1PRNCON,0.01407,parent_self_control @fall K,parent ratings,0.00467
+X2TCHINT,0.01335,teacher_internalizing @spring K,teacher ratings,0.00443
+X4TCHEXT,0.01279,teacher_externalizing @grade 1,teacher ratings,0.00424
+X4DCCSTOT,0.01245,card sort @grade 1,executive function,0.00413
+X2TCHPER,0.01241,teacher_interpersonal @spring K,teacher ratings,0.00412
+X2TCHCON,0.01237,teacher_self_control @spring K,teacher ratings,0.00411
+X1DCCSTOT,0.01217,card sort @fall K,executive function,0.00404
+X4PRNSOC,0.01174,parent_social_interaction @grade 1,parent ratings,0.0039
+X6TCHPER,0.01144,teacher_interpersonal @grade 2,teacher ratings,0.0038
+X1ATTNFS,0.01131,teacher_attentional_focus @fall K,teacher ratings,0.00375
+X1PRNAPP,0.01118,parent_approaches_to_learning @fall K,parent ratings,0.00371
+X2TCHAPP,0.01095,teacher_approaches_to_learning @spring K,teacher ratings,0.00363
+X12LANGST,0.01094,home language,family SES & home,0.00363
+X6TCHCON,0.00999,teacher_self_control @grade 2,teacher ratings,0.00332
+X6TCHEXT,0.00979,teacher_externalizing @grade 2,teacher ratings,0.00325
+X2NRWABL,0.00964,working_memory @spring K,executive function,0.0032
+X2PRNAPP,0.00952,parent_approaches_to_learning @spring K,parent ratings,0.00316
+X2TCHEXT,0.00879,teacher_externalizing @spring K,teacher ratings,0.00292
+X2POVTY,0.00858,poverty level,family SES & home,0.00285
+X1PRNSOC,0.00837,parent_social_interaction @fall K,parent ratings,0.00278
+X2DCCSTOT,0.00814,card sort @spring K,executive function,0.0027
+X4TCHPER,0.00809,teacher_interpersonal @grade 1,teacher ratings,0.00269
+X_CHSEX_R,0.00741,sex,"demographics (race, sex)",0.00246
+X1NRWABL,0.00737,working_memory @fall K,executive function,0.00245
+X2PRNSOC,0.00728,parent_social_interaction @spring K,parent ratings,0.00242
+X1TCHINT,0.00636,teacher_internalizing @fall K,teacher ratings,0.00211
+X2DISABL,0.00593,disability (parent report),family SES & home,0.00197
+X2PRNCON,0.00507,parent_self_control @spring K,parent ratings,0.00168

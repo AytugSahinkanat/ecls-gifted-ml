@@ -1,0 +1,193 @@
+model,strategy,attribute,group,reference,metric,estimate,ci_low,ci_high
+lr_full,single_threshold,race,Black,White,selection_ratio,0.4136,0.3096,0.5307
+lr_full,single_threshold,race,Black,White,tpr_diff,-0.191,-0.3044,-0.0708
+lr_full,single_threshold,race,Black,White,fpr_diff,-0.0526,-0.0684,-0.0351
+lr_full,single_threshold,race,Hispanic,White,selection_ratio,0.6536,0.5557,0.7442
+lr_full,single_threshold,race,Hispanic,White,tpr_diff,-0.0967,-0.1675,-0.0281
+lr_full,single_threshold,race,Hispanic,White,fpr_diff,-0.0317,-0.0469,-0.0168
+lr_full,single_threshold,race,Asian,White,selection_ratio,1.4387,1.1999,1.6978
+lr_full,single_threshold,race,Asian,White,tpr_diff,0.0513,-0.0477,0.151
+lr_full,single_threshold,race,Asian,White,fpr_diff,0.0483,0.0112,0.0834
+lr_full,single_threshold,race,Two or more,White,selection_ratio,1.1655,0.8966,1.4559
+lr_full,single_threshold,race,Two or more,White,tpr_diff,0.0231,-0.108,0.1718
+lr_full,single_threshold,race,Two or more,White,fpr_diff,0.0196,-0.0221,0.0601
+lr_full,single_threshold,race,Other,White,selection_ratio,0.8162,0.4512,1.2765
+lr_full,single_threshold,race,Other,White,tpr_diff,-0.0559,-0.2936,0.2306
+lr_full,single_threshold,race,Other,White,fpr_diff,-0.0097,-0.0663,0.0571
+lr_full,single_threshold,poverty,100-199% poverty,>=200% poverty,selection_ratio,0.5498,0.4595,0.6387
+lr_full,single_threshold,poverty,100-199% poverty,>=200% poverty,tpr_diff,-0.1758,-0.2558,-0.0911
+lr_full,single_threshold,poverty,100-199% poverty,>=200% poverty,fpr_diff,-0.0472,-0.0658,-0.0288
+lr_full,single_threshold,poverty,Below poverty,>=200% poverty,selection_ratio,0.2704,0.2171,0.3272
+lr_full,single_threshold,poverty,Below poverty,>=200% poverty,tpr_diff,-0.3126,-0.3894,-0.2359
+lr_full,single_threshold,poverty,Below poverty,>=200% poverty,fpr_diff,-0.0827,-0.0988,-0.0669
+lr_full,single_threshold,sex,Female,Male,selection_ratio,1.12,1.0033,1.237
+lr_full,single_threshold,sex,Female,Male,tpr_diff,0.024,-0.035,0.0763
+lr_full,single_threshold,sex,Female,Male,fpr_diff,0.0063,-0.0063,0.0174
+lr_full,equal_tpr_poverty,race,Black,White,selection_ratio,0.5872,0.4543,0.7355
+lr_full,equal_tpr_poverty,race,Black,White,tpr_diff,-0.1277,-0.2445,0.0008
+lr_full,equal_tpr_poverty,race,Black,White,fpr_diff,-0.0234,-0.0415,-0.0033
+lr_full,equal_tpr_poverty,race,Hispanic,White,selection_ratio,0.9138,0.8054,1.0346
+lr_full,equal_tpr_poverty,race,Hispanic,White,tpr_diff,-0.0299,-0.1005,0.0397
+lr_full,equal_tpr_poverty,race,Hispanic,White,fpr_diff,0.0078,-0.0084,0.0233
+lr_full,equal_tpr_poverty,race,Asian,White,selection_ratio,1.6011,1.33,1.8927
+lr_full,equal_tpr_poverty,race,Asian,White,tpr_diff,0.0922,-0.009,0.1952
+lr_full,equal_tpr_poverty,race,Asian,White,fpr_diff,0.0621,0.0268,0.0964
+lr_full,equal_tpr_poverty,race,Two or more,White,selection_ratio,1.1847,0.93,1.4608
+lr_full,equal_tpr_poverty,race,Two or more,White,tpr_diff,0.0554,-0.0789,0.2061
+lr_full,equal_tpr_poverty,race,Two or more,White,fpr_diff,0.0139,-0.0211,0.0492
+lr_full,equal_tpr_poverty,race,Other,White,selection_ratio,0.7952,0.4047,1.2463
+lr_full,equal_tpr_poverty,race,Other,White,tpr_diff,-0.131,-0.3542,0.144
+lr_full,equal_tpr_poverty,race,Other,White,fpr_diff,-0.0006,-0.0561,0.0633
+lr_full,equal_tpr_poverty,poverty,100-199% poverty,>=200% poverty,selection_ratio,0.9163,0.7775,1.0531
+lr_full,equal_tpr_poverty,poverty,100-199% poverty,>=200% poverty,tpr_diff,-0.0155,-0.0938,0.0775
+lr_full,equal_tpr_poverty,poverty,100-199% poverty,>=200% poverty,fpr_diff,0.0199,0.0023,0.0375
+lr_full,equal_tpr_poverty,poverty,Below poverty,>=200% poverty,selection_ratio,0.8278,0.7233,0.9507
+lr_full,equal_tpr_poverty,poverty,Below poverty,>=200% poverty,tpr_diff,-0.0122,-0.0934,0.0786
+lr_full,equal_tpr_poverty,poverty,Below poverty,>=200% poverty,fpr_diff,0.0231,0.0046,0.0434
+lr_full,equal_tpr_poverty,sex,Female,Male,selection_ratio,1.1248,1.0065,1.2537
+lr_full,equal_tpr_poverty,sex,Female,Male,tpr_diff,0.014,-0.0449,0.0698
+lr_full,equal_tpr_poverty,sex,Female,Male,fpr_diff,0.0096,-0.0026,0.0219
+lr_full,equal_tpr_race,race,Black,White,selection_ratio,0.9344,0.7575,1.1255
+lr_full,equal_tpr_race,race,Black,White,tpr_diff,0.0149,-0.1156,0.1377
+lr_full,equal_tpr_race,race,Black,White,fpr_diff,0.0207,-0.0022,0.0438
+lr_full,equal_tpr_race,race,Hispanic,White,selection_ratio,0.9123,0.7862,1.034
+lr_full,equal_tpr_race,race,Hispanic,White,tpr_diff,0.0015,-0.0721,0.0699
+lr_full,equal_tpr_race,race,Hispanic,White,fpr_diff,0.004,-0.0119,0.0193
+lr_full,equal_tpr_race,race,Asian,White,selection_ratio,1.3051,1.0565,1.5579
+lr_full,equal_tpr_race,race,Asian,White,tpr_diff,0.0504,-0.0423,0.1552
+lr_full,equal_tpr_race,race,Asian,White,fpr_diff,0.0151,-0.0198,0.051
+lr_full,equal_tpr_race,race,Two or more,White,selection_ratio,1.1701,0.9014,1.4646
+lr_full,equal_tpr_race,race,Two or more,White,tpr_diff,0.0142,-0.126,0.1582
+lr_full,equal_tpr_race,race,Two or more,White,fpr_diff,0.019,-0.0189,0.0571
+lr_full,equal_tpr_race,race,Other,White,selection_ratio,1.0846,0.6925,1.5908
+lr_full,equal_tpr_race,race,Other,White,tpr_diff,-0.0121,-0.249,0.2746
+lr_full,equal_tpr_race,race,Other,White,fpr_diff,0.0318,-0.0264,0.0973
+lr_full,equal_tpr_race,poverty,100-199% poverty,>=200% poverty,selection_ratio,0.59,0.4964,0.6844
+lr_full,equal_tpr_race,poverty,100-199% poverty,>=200% poverty,tpr_diff,-0.1399,-0.2195,-0.0492
+lr_full,equal_tpr_race,poverty,100-199% poverty,>=200% poverty,fpr_diff,-0.0394,-0.0586,-0.0201
+lr_full,equal_tpr_race,poverty,Below poverty,>=200% poverty,selection_ratio,0.3599,0.299,0.4346
+lr_full,equal_tpr_race,poverty,Below poverty,>=200% poverty,tpr_diff,-0.2497,-0.3225,-0.1697
+lr_full,equal_tpr_race,poverty,Below poverty,>=200% poverty,fpr_diff,-0.0628,-0.0803,-0.0458
+lr_full,equal_tpr_race,sex,Female,Male,selection_ratio,1.1195,1.0068,1.2413
+lr_full,equal_tpr_race,sex,Female,Male,tpr_diff,0.0228,-0.0433,0.0769
+lr_full,equal_tpr_race,sex,Female,Male,fpr_diff,0.0068,-0.0053,0.0191
+lr_full,context_norms,race,Black,White,selection_ratio,0.4711,0.3565,0.6023
+lr_full,context_norms,race,Black,White,tpr_diff,-0.1444,-0.2566,-0.0255
+lr_full,context_norms,race,Black,White,fpr_diff,-0.0438,-0.0605,-0.026
+lr_full,context_norms,race,Hispanic,White,selection_ratio,0.7614,0.6508,0.8691
+lr_full,context_norms,race,Hispanic,White,tpr_diff,-0.0635,-0.1332,0.0092
+lr_full,context_norms,race,Hispanic,White,fpr_diff,-0.0147,-0.0303,0.0006
+lr_full,context_norms,race,Asian,White,selection_ratio,1.4331,1.1798,1.6904
+lr_full,context_norms,race,Asian,White,tpr_diff,0.053,-0.0435,0.1536
+lr_full,context_norms,race,Asian,White,fpr_diff,0.0436,0.0071,0.0791
+lr_full,context_norms,race,Two or more,White,selection_ratio,1.2185,0.9376,1.526
+lr_full,context_norms,race,Two or more,White,tpr_diff,0.0427,-0.0893,0.1927
+lr_full,context_norms,race,Two or more,White,fpr_diff,0.0244,-0.0174,0.0641
+lr_full,context_norms,race,Other,White,selection_ratio,0.9035,0.5281,1.3899
+lr_full,context_norms,race,Other,White,tpr_diff,-0.0363,-0.2758,0.2554
+lr_full,context_norms,race,Other,White,fpr_diff,0.0042,-0.0518,0.0656
+lr_full,context_norms,poverty,100-199% poverty,>=200% poverty,selection_ratio,0.5948,0.5063,0.6806
+lr_full,context_norms,poverty,100-199% poverty,>=200% poverty,tpr_diff,-0.1361,-0.2171,-0.049
+lr_full,context_norms,poverty,100-199% poverty,>=200% poverty,fpr_diff,-0.0384,-0.0575,-0.0206
+lr_full,context_norms,poverty,Below poverty,>=200% poverty,selection_ratio,0.332,0.2756,0.4022
+lr_full,context_norms,poverty,Below poverty,>=200% poverty,tpr_diff,-0.2654,-0.3408,-0.1841
+lr_full,context_norms,poverty,Below poverty,>=200% poverty,fpr_diff,-0.067,-0.0838,-0.0497
+lr_full,context_norms,sex,Female,Male,selection_ratio,1.1424,1.0201,1.2656
+lr_full,context_norms,sex,Female,Male,tpr_diff,0.0327,-0.0309,0.0847
+lr_full,context_norms,sex,Female,Male,fpr_diff,0.0084,-0.0047,0.0194
+gru_static,single_threshold,race,Black,White,selection_ratio,0.392,0.2838,0.5001
+gru_static,single_threshold,race,Black,White,tpr_diff,-0.1535,-0.2583,-0.0291
+gru_static,single_threshold,race,Black,White,fpr_diff,-0.0622,-0.0784,-0.0456
+gru_static,single_threshold,race,Hispanic,White,selection_ratio,0.5374,0.4516,0.6274
+gru_static,single_threshold,race,Hispanic,White,tpr_diff,-0.161,-0.2362,-0.0827
+gru_static,single_threshold,race,Hispanic,White,fpr_diff,-0.0463,-0.0609,-0.0323
+gru_static,single_threshold,race,Asian,White,selection_ratio,1.7147,1.4695,1.9889
+gru_static,single_threshold,race,Asian,White,tpr_diff,0.1286,0.0297,0.2281
+gru_static,single_threshold,race,Asian,White,fpr_diff,0.0881,0.0501,0.1263
+gru_static,single_threshold,race,Two or more,White,selection_ratio,1.2183,0.9569,1.5008
+gru_static,single_threshold,race,Two or more,White,tpr_diff,0.0551,-0.0774,0.1925
+gru_static,single_threshold,race,Two or more,White,fpr_diff,0.0241,-0.017,0.0616
+gru_static,single_threshold,race,Other,White,selection_ratio,0.8966,0.4555,1.384
+gru_static,single_threshold,race,Other,White,tpr_diff,0.0661,-0.1456,0.2845
+gru_static,single_threshold,race,Other,White,fpr_diff,-0.0126,-0.0776,0.0678
+gru_static,single_threshold,poverty,100-199% poverty,>=200% poverty,selection_ratio,0.5277,0.4435,0.6179
+gru_static,single_threshold,poverty,100-199% poverty,>=200% poverty,tpr_diff,-0.2169,-0.2969,-0.1212
+gru_static,single_threshold,poverty,100-199% poverty,>=200% poverty,fpr_diff,-0.0488,-0.068,-0.0314
+gru_static,single_threshold,poverty,Below poverty,>=200% poverty,selection_ratio,0.2411,0.1928,0.2938
+gru_static,single_threshold,poverty,Below poverty,>=200% poverty,tpr_diff,-0.3541,-0.432,-0.2808
+gru_static,single_threshold,poverty,Below poverty,>=200% poverty,fpr_diff,-0.0891,-0.1059,-0.0738
+gru_static,single_threshold,sex,Female,Male,selection_ratio,1.0981,0.9866,1.2077
+gru_static,single_threshold,sex,Female,Male,tpr_diff,0.0043,-0.0554,0.0586
+gru_static,single_threshold,sex,Female,Male,fpr_diff,0.0063,-0.0055,0.0187
+gru_static,equal_tpr_poverty,race,Black,White,selection_ratio,0.5709,0.4234,0.7285
+gru_static,equal_tpr_poverty,race,Black,White,tpr_diff,-0.03,-0.1527,0.0861
+gru_static,equal_tpr_poverty,race,Black,White,fpr_diff,-0.036,-0.0537,-0.0159
+gru_static,equal_tpr_poverty,race,Hispanic,White,selection_ratio,0.7739,0.6656,0.8855
+gru_static,equal_tpr_poverty,race,Hispanic,White,tpr_diff,-0.071,-0.1402,-0.0014
+gru_static,equal_tpr_poverty,race,Hispanic,White,fpr_diff,-0.0106,-0.0265,0.0051
+gru_static,equal_tpr_poverty,race,Asian,White,selection_ratio,1.9388,1.6571,2.2628
+gru_static,equal_tpr_poverty,race,Asian,White,tpr_diff,0.1398,0.0383,0.2477
+gru_static,equal_tpr_poverty,race,Asian,White,fpr_diff,0.1137,0.0742,0.1582
+gru_static,equal_tpr_poverty,race,Two or more,White,selection_ratio,1.3482,1.0549,1.6453
+gru_static,equal_tpr_poverty,race,Two or more,White,tpr_diff,0.0935,-0.0361,0.231
+gru_static,equal_tpr_poverty,race,Two or more,White,fpr_diff,0.0355,-0.0045,0.0738
+gru_static,equal_tpr_poverty,race,Other,White,selection_ratio,0.8482,0.407,1.3846
+gru_static,equal_tpr_poverty,race,Other,White,tpr_diff,-0.0655,-0.2926,0.1923
+gru_static,equal_tpr_poverty,race,Other,White,fpr_diff,-0.0012,-0.0628,0.0742
+gru_static,equal_tpr_poverty,poverty,100-199% poverty,>=200% poverty,selection_ratio,0.9562,0.8139,1.1165
+gru_static,equal_tpr_poverty,poverty,100-199% poverty,>=200% poverty,tpr_diff,0.0112,-0.0695,0.0988
+gru_static,equal_tpr_poverty,poverty,100-199% poverty,>=200% poverty,fpr_diff,0.0232,0.0058,0.0393
+gru_static,equal_tpr_poverty,poverty,Below poverty,>=200% poverty,selection_ratio,0.8222,0.7142,0.9526
+gru_static,equal_tpr_poverty,poverty,Below poverty,>=200% poverty,tpr_diff,0.0079,-0.0823,0.0982
+gru_static,equal_tpr_poverty,poverty,Below poverty,>=200% poverty,fpr_diff,0.0203,0.0024,0.0382
+gru_static,equal_tpr_poverty,sex,Female,Male,selection_ratio,1.1539,1.036,1.2854
+gru_static,equal_tpr_poverty,sex,Female,Male,tpr_diff,0.0173,-0.0397,0.0758
+gru_static,equal_tpr_poverty,sex,Female,Male,fpr_diff,0.013,0.0013,0.0253
+gru_static,equal_tpr_race,race,Black,White,selection_ratio,0.811,0.6437,1.0004
+gru_static,equal_tpr_race,race,Black,White,tpr_diff,0.0074,-0.1071,0.1336
+gru_static,equal_tpr_race,race,Black,White,fpr_diff,0.0019,-0.0193,0.0261
+gru_static,equal_tpr_race,race,Hispanic,White,selection_ratio,0.9634,0.8418,1.0917
+gru_static,equal_tpr_race,race,Hispanic,White,tpr_diff,-0.0094,-0.0846,0.0634
+gru_static,equal_tpr_race,race,Hispanic,White,fpr_diff,0.0143,-0.0022,0.0298
+gru_static,equal_tpr_race,race,Asian,White,selection_ratio,1.3707,1.0724,1.662
+gru_static,equal_tpr_race,race,Asian,White,tpr_diff,0.0339,-0.076,0.1377
+gru_static,equal_tpr_race,race,Asian,White,fpr_diff,0.0317,-0.0044,0.0693
+gru_static,equal_tpr_race,race,Two or more,White,selection_ratio,1.1814,0.9153,1.4628
+gru_static,equal_tpr_race,race,Two or more,White,tpr_diff,-0.0109,-0.1561,0.132
+gru_static,equal_tpr_race,race,Two or more,White,fpr_diff,0.0264,-0.0114,0.0629
+gru_static,equal_tpr_race,race,Other,White,selection_ratio,0.8606,0.3888,1.3928
+gru_static,equal_tpr_race,race,Other,White,tpr_diff,-0.0196,-0.2552,0.2296
+gru_static,equal_tpr_race,race,Other,White,fpr_diff,-0.0046,-0.066,0.0734
+gru_static,equal_tpr_race,poverty,100-199% poverty,>=200% poverty,selection_ratio,0.5815,0.4913,0.6794
+gru_static,equal_tpr_race,poverty,100-199% poverty,>=200% poverty,tpr_diff,-0.1552,-0.228,-0.065
+gru_static,equal_tpr_race,poverty,100-199% poverty,>=200% poverty,fpr_diff,-0.0413,-0.0614,-0.0229
+gru_static,equal_tpr_race,poverty,Below poverty,>=200% poverty,selection_ratio,0.3228,0.266,0.386
+gru_static,equal_tpr_race,poverty,Below poverty,>=200% poverty,tpr_diff,-0.3026,-0.386,-0.2237
+gru_static,equal_tpr_race,poverty,Below poverty,>=200% poverty,fpr_diff,-0.0696,-0.0862,-0.0522
+gru_static,equal_tpr_race,sex,Female,Male,selection_ratio,1.078,0.9663,1.1886
+gru_static,equal_tpr_race,sex,Female,Male,tpr_diff,-0.0036,-0.0661,0.0506
+gru_static,equal_tpr_race,sex,Female,Male,fpr_diff,0.005,-0.0066,0.0162
+gru_static,context_norms,race,Black,White,selection_ratio,0.4683,0.3582,0.5811
+gru_static,context_norms,race,Black,White,tpr_diff,-0.1474,-0.2525,-0.04
+gru_static,context_norms,race,Black,White,fpr_diff,-0.0425,-0.0583,-0.0254
+gru_static,context_norms,race,Hispanic,White,selection_ratio,0.7012,0.6058,0.8035
+gru_static,context_norms,race,Hispanic,White,tpr_diff,-0.1141,-0.1864,-0.0463
+gru_static,context_norms,race,Hispanic,White,fpr_diff,-0.0178,-0.033,-0.0034
+gru_static,context_norms,race,Asian,White,selection_ratio,1.7837,1.5213,2.0737
+gru_static,context_norms,race,Asian,White,tpr_diff,0.1393,0.0524,0.2428
+gru_static,context_norms,race,Asian,White,fpr_diff,0.0888,0.0523,0.1292
+gru_static,context_norms,race,Two or more,White,selection_ratio,1.2707,0.9887,1.5792
+gru_static,context_norms,race,Two or more,White,tpr_diff,0.0572,-0.0805,0.1944
+gru_static,context_norms,race,Two or more,White,fpr_diff,0.0307,-0.0109,0.0741
+gru_static,context_norms,race,Other,White,selection_ratio,1.1162,0.6709,1.6053
+gru_static,context_norms,race,Other,White,tpr_diff,0.0857,-0.1244,0.3018
+gru_static,context_norms,race,Other,White,fpr_diff,0.0249,-0.0414,0.0985
+gru_static,context_norms,poverty,100-199% poverty,>=200% poverty,selection_ratio,0.5812,0.4889,0.6755
+gru_static,context_norms,poverty,100-199% poverty,>=200% poverty,tpr_diff,-0.1777,-0.2577,-0.0883
+gru_static,context_norms,poverty,100-199% poverty,>=200% poverty,fpr_diff,-0.036,-0.0551,-0.0188
+gru_static,context_norms,poverty,Below poverty,>=200% poverty,selection_ratio,0.3308,0.2708,0.3971
+gru_static,context_norms,poverty,Below poverty,>=200% poverty,tpr_diff,-0.2969,-0.3782,-0.2195
+gru_static,context_norms,poverty,Below poverty,>=200% poverty,fpr_diff,-0.0651,-0.0814,-0.0495
+gru_static,context_norms,sex,Female,Male,selection_ratio,1.1054,0.9914,1.2183
+gru_static,context_norms,sex,Female,Male,tpr_diff,-0.0118,-0.0757,0.0408
+gru_static,context_norms,sex,Female,Male,fpr_diff,0.0103,-0.0012,0.0222
