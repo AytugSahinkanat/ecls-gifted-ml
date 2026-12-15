@@ -1,0 +1,9 @@
+step,n
+All children,18174
+Grade-5 gifted label observed,10420
+  - school has no program (dropped),1524
+    of which flagged gifted,63
+School offers a program (S9GIFNOG = 0),8416
+  - gifted,1215
+  - not gifted,7201
+Number of schools (grade 5),1820

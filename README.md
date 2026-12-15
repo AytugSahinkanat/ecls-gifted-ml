@@ -1,37 +1,45 @@
-# ECLS-K:2011 – Gifted programına katılımın ML/DL ile tahmini ve adillik denetimi
+# ECLS-K:2011 – Predicting gifted program participation with ML/DL and auditing fairness
 
-Bu repo, ECLS-K:2011 (NCES) kamuya açık verisiyle üstün yetenekli (gifted) programına
-katılımı erken yıl verisinden tahmin eden makine öğrenmesi ve derin öğrenme analizlerini içerir.
-Bulgular bir Word raporuna dökülür; makale yazımı bu reponun kapsamı dışındadır.
+This repository contains the machine learning and deep learning analyses that predict
+gifted program participation from early-grade data, using the ECLS-K:2011 (NCES)
+public-use file. Findings are compiled into a Word report; writing the paper is out of
+scope for this repository.
 
-## Araştırma soruları
+## Research questions
 
-1. Anaokulu–2. sınıf verisi, 5. sınıfta gifted programına katılımı ne kadar iyi tahmin ediyor?
-   (Lojistik regresyon baseline'ı, ağaç tabanlı ML, boylamsal DL)
-2. Bu modeller ırk, yoksulluk ve cinsiyet grupları arasında adil mi?
-   (Grup bazında TPR/FPR, seçilme oranı, kalibrasyon)
-3. Tahmini en çok hangi değişkenler belirliyor? (SHAP)
+1. How well do kindergarten–grade 2 data predict gifted program participation in grade 5?
+   (logistic regression baseline, tree-based ML, longitudinal DL)
+2. Are these models fair across race, poverty and sex groups?
+   (group-wise TPR/FPR, selection rate, calibration)
+3. Which variables drive the predictions? (SHAP)
 
-## Veri
+## Data
 
-- Kaynak: ECLS-K:2011 Kindergarten–Fifth Grade Public-Use File (NCES 2019-050)
-- İndirme: https://nces.ed.gov/ecls/dataproducts.asp
-- Ham veri ve türetilmiş veri repoya **eklenmez** (`veri/` git dışında). Betikler veriyi
-  NCES'ten indirip yeniden üretir.
+- Source: ECLS-K:2011 Kindergarten–Fifth Grade Public-Use File (NCES 2019-050)
+- Download: https://nces.ed.gov/ecls/dataproducts.asp
+- Raw and derived data are **not** committed (`data/` is git-ignored). The scripts
+  download the data from NCES and rebuild everything.
 
-## Kurulum
+## Setup
 
 ```bash
 python3 -m venv .venv
 ./.venv/bin/pip install -r requirements.txt
 ```
 
-## Yapı
+## Pipeline
+
+```bash
+.venv/bin/python src/01_parse_layout.py   # download data, parse the record layout
+.venv/bin/python src/02_prepare_data.py   # build the modeling dataset
+```
+
+## Layout
 
 ```
-src/        analiz betikleri
-docs/       değişken listeleri ve notlar
-sonuclar/   tablolar ve grafikler (küçük çıktılar)
-rapor/      Word raporu
-veri/       ham ve işlenmiş veri (git dışında)
+src/        analysis scripts
+docs/       variable lists and notes
+results/    tables and figures (small outputs)
+report/     Word report
+data/       raw and processed data (git-ignored)
 ```
