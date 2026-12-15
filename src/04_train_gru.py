@@ -163,13 +163,46 @@ def predict(model, sequence, static):
 def main():
     df = pd.read_csv(C.MODEL_DATA)
     y = df[TARGET].to_numpy().astype(np.float32)
-    groups = df[GROUP].to_numpy()
     raw_sequence = sequence_array(df)
     static_numeric, categorical = static_columns()
     print(f"{len(df)} children; sequence {raw_sequence.shape[1]} waves x {len(MEASURES)} measures "
           f"(+ masks); static: {len(static_numeric)} numeric + {len(categorical)} categorical")
 
-    variants = {"gru_static": True, "gru_seq": False}
+    oof, rows = cross_validate_gru(df, {"gru_static": True, "gru_seq": False},
+                                   static_numeric, categorical)
+
+    fold_metrics = pd.DataFrame(rows)
+    fold_metrics.round(6).to_csv(C.RESULTS / "04_fold_metrics.csv", index=False)
+
+    previous = pd.read_csv(C.RESULTS / "03_fold_metrics.csv")
+    combined = summarize(pd.concat([previous, fold_metrics], ignore_index=True))
+    combined.round(4).to_csv(C.RESULTS / "04_model_comparison.csv")
+
+    predictions = df[["CHILDID", GROUP, TARGET]].copy()
+    for name, p in oof.items():
+        predictions[f"p_{name}"] = p
+    predictions.to_csv(C.DATA_PROCESSED / "oof_predictions_dl.csv", index=False)
+
+    step3 = pd.read_csv(C.DATA_PROCESSED / "oof_predictions.csv")
+    assert (step3["CHILDID"].to_numpy() == df["CHILDID"].to_numpy()).all()
+    curves = {"lr_simple": step3["p_lr_simple"].to_numpy(),
+              "lr_full": step3["p_lr_full"].to_numpy(),
+              "rf": step3["p_rf"].to_numpy(), **oof}
+    plot_curves(y, curves, C.RESULTS / "04_roc_pr.png")
+
+    print("\nAll models (mean ± SD over the same 5 school-grouped folds):")
+    print(format_summary(combined).to_string())
+
+
+def cross_validate_gru(df, variants, static_numeric, categorical, verbose=True):
+    """Out-of-fold GRU predictions on the shared school-grouped folds.
+
+    variants: {model name: use static branch (bool)}
+    Returns ({name: out-of-fold probabilities}, list of per-fold metric rows).
+    """
+    y = df[TARGET].to_numpy().astype(np.float32)
+    groups = df[GROUP].to_numpy()
+    raw_sequence = sequence_array(df)
     oof = {name: np.full(len(df), np.nan) for name in variants}
     rows = []
     for fold, (train, test) in enumerate(make_folds(df)):
@@ -200,30 +233,10 @@ def main():
             assert np.isfinite(p).all(), f"non-finite predictions from {name}"
             oof[name][test] = p
             rows.append({"model": name, "fold": fold, **evaluate(y[test], p)})
-            print(f"fold {fold + 1}/{N_FOLDS} {name:10s} epochs={epochs} "
-                  f"roc_auc={rows[-1]['roc_auc']:.3f}")
-
-    fold_metrics = pd.DataFrame(rows)
-    fold_metrics.round(6).to_csv(C.RESULTS / "04_fold_metrics.csv", index=False)
-
-    previous = pd.read_csv(C.RESULTS / "03_fold_metrics.csv")
-    combined = summarize(pd.concat([previous, fold_metrics], ignore_index=True))
-    combined.round(4).to_csv(C.RESULTS / "04_model_comparison.csv")
-
-    predictions = df[["CHILDID", GROUP, TARGET]].copy()
-    for name, p in oof.items():
-        predictions[f"p_{name}"] = p
-    predictions.to_csv(C.DATA_PROCESSED / "oof_predictions_dl.csv", index=False)
-
-    step3 = pd.read_csv(C.DATA_PROCESSED / "oof_predictions.csv")
-    assert (step3["CHILDID"].to_numpy() == df["CHILDID"].to_numpy()).all()
-    curves = {"lr_simple": step3["p_lr_simple"].to_numpy(),
-              "lr_full": step3["p_lr_full"].to_numpy(),
-              "rf": step3["p_rf"].to_numpy(), **oof}
-    plot_curves(y, curves, C.RESULTS / "04_roc_pr.png")
-
-    print("\nAll models (mean ± SD over the same 5 school-grouped folds):")
-    print(format_summary(combined).to_string())
+            if verbose:
+                print(f"fold {fold + 1}/{N_FOLDS} {name:16s} epochs={epochs} "
+                      f"roc_auc={rows[-1]['roc_auc']:.3f}")
+    return oof, rows
 
 
 if __name__ == "__main__":

@@ -34,6 +34,9 @@ python3 -m venv .venv
 .venv/bin/python src/02_prepare_data.py   # build the modeling dataset
 .venv/bin/python src/03_train_models.py   # baseline + ML models, school-grouped 5-fold CV
 .venv/bin/python src/04_train_gru.py      # longitudinal GRU over the K–grade 2 waves
+.venv/bin/python src/05_fairness_audit.py  # group TPR/FPR/selection gaps, models without race/sex
+.venv/bin/python src/06_shap_analysis.py   # out-of-fold SHAP importance (gradient boosting)
+.venv/bin/python src/07_fairness_mitigation.py  # group thresholds / context norms vs. one cut-off
 ```
 
 Shared feature lists, preprocessing, folds and metrics live in `src/modeling.py`, so
