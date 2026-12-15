@@ -54,9 +54,10 @@ python3 -m venv .venv
 .venv/bin/python src/15_build_report.py     # report/ECLS-K_gifted_ML_findings_{EN,TR}.docx
 ```
 
-Every number in the reports is read from `results/*.csv`; rerun steps 14–15 after any
-change to the analysis. Word asks to update fields when a report is opened: accept it to
-fill in the table of contents. Labels, number formats and translations for the two
+The reports and their figures are written to `report/`, which is not committed: run
+steps 14–15 to build them. Every number in the reports is read from `results/*.csv`;
+rerun steps 14–15 after any change to the analysis. Word asks to update fields when a
+report is opened: accept it to fill in the table of contents. Labels, number formats and translations for the two
 languages live in `src/report_i18n.py`.
 
 Shared feature lists, preprocessing, folds and metrics live in `src/modeling.py`, so
@@ -68,6 +69,6 @@ every step uses identical school-grouped folds.
 src/        analysis scripts
 docs/       variable lists and notes
 results/    tables and figures (small outputs)
-report/     Word reports (EN, TR) and their figures
+report/     Word reports (EN, TR) and their figures (generated, git-ignored)
 data/       raw and processed data (git-ignored)
 ```
