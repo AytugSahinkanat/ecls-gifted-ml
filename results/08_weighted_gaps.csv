@@ -1,0 +1,21 @@
+model,strategy,attribute,group,reference,weighted_tpr_gap,ci_low,ci_high
+lr_full,single_threshold,poverty,Below poverty,>=200% poverty,-0.325,-0.4423,-0.2233
+lr_full,single_threshold,poverty,100-199% poverty,>=200% poverty,-0.1376,-0.2355,-0.0142
+lr_full,single_threshold,race,Black,White,-0.2051,-0.3408,-0.0026
+lr_full,single_threshold,race,Hispanic,White,-0.084,-0.1703,0.014
+lr_full,single_threshold,race,Asian,White,0.0447,-0.1052,0.2033
+lr_full,equal_tpr_poverty,poverty,Below poverty,>=200% poverty,-0.0352,-0.1388,0.0808
+lr_full,equal_tpr_poverty,poverty,100-199% poverty,>=200% poverty,0.0288,-0.0728,0.1414
+lr_full,equal_tpr_poverty,race,Black,White,-0.1719,-0.3119,0.0217
+lr_full,equal_tpr_poverty,race,Hispanic,White,-0.0536,-0.1523,0.0546
+lr_full,equal_tpr_poverty,race,Asian,White,0.0468,-0.1164,0.211
+gru_static,single_threshold,poverty,Below poverty,>=200% poverty,-0.3433,-0.4531,-0.2412
+gru_static,single_threshold,poverty,100-199% poverty,>=200% poverty,-0.1518,-0.2547,-0.0282
+gru_static,single_threshold,race,Black,White,-0.175,-0.3164,0.0227
+gru_static,single_threshold,race,Hispanic,White,-0.1519,-0.244,-0.0354
+gru_static,single_threshold,race,Asian,White,0.121,-0.0299,0.2858
+gru_static,equal_tpr_poverty,poverty,Below poverty,>=200% poverty,0.0085,-0.1141,0.145
+gru_static,equal_tpr_poverty,poverty,100-199% poverty,>=200% poverty,0.085,-0.0165,0.184
+gru_static,equal_tpr_poverty,race,Black,White,-0.0566,-0.2083,0.0964
+gru_static,equal_tpr_poverty,race,Hispanic,White,-0.0687,-0.1621,0.0336
+gru_static,equal_tpr_poverty,race,Asian,White,0.1082,-0.0568,0.2637

@@ -25,13 +25,18 @@ import config as C
 # Variable selection
 # ---------------------------------------------------------------------------
 IDS = ["CHILDID", "S2_ID", "S9_ID"]
-WEIGHTS = ["W9C19P_9T90"]  # grade-5 child weight, for descriptive statistics
+# Grade-5 child weight plus its Taylor-series stratum and PSU (for weighted estimates).
+WEIGHTS = ["W9C19P_9T90", "W9C19P_9T9STR", "W9C19P_9T9PSU"]
 
 TARGET_SOURCES = ["G9GFTRD", "M9GFTMTH", "G9GFTNOF"]
 SCHOOL_PROGRAM = ["S9GIFNOG"]  # 1 = school does not offer a gifted program
 
 # Gifted status in earlier grades: NOT a feature, kept only for supplementary analyses.
 PRIOR_LABELS = ["T4GFTRD", "T4GFTMTH", "T6GFTRD", "T6GFTMTH"]
+
+# Grade-5 achievement: NOT a feature (measured at the same time as the target);
+# used only for the alternative-label ("missed talent") analysis in step 11.
+GRADE5_SCORES = ["X9RTHETK5", "X9MTHETK5", "X9STHETK5"]
 
 # Time-invariant or kindergarten-period information
 STATIC_NUMERIC = ["X1KAGE_R", "X12SESL", "X2FLCH2_I", "X2KRCETH"]
@@ -68,7 +73,7 @@ MISSING_CODES = [-1, -2, -4, -5, -7, -8, -9]
 
 def selected_variables():
     time_varying = [v for d in TIME_VARYING.values() for v in d.values() if v]
-    return (IDS + WEIGHTS + TARGET_SOURCES + SCHOOL_PROGRAM + PRIOR_LABELS
+    return (IDS + WEIGHTS + TARGET_SOURCES + SCHOOL_PROGRAM + PRIOR_LABELS + GRADE5_SCORES
             + STATIC_NUMERIC + STATIC_CATEGORICAL + time_varying + EXTRA_NUMERIC)
 
 

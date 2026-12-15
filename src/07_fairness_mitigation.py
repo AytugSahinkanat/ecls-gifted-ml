@@ -93,6 +93,16 @@ def context_norm_flags(p, context, share):
     return flags
 
 
+def make_decisions(p, y, labels, folds, context, share):
+    """{strategy: boolean flags} for every strategy, flagging about `share` of children."""
+    return {
+        "single_threshold": audit.flag_top(p, share),
+        "equal_tpr_poverty": cross_fitted_equal_tpr(p, y, labels["poverty"], folds, share),
+        "equal_tpr_race": cross_fitted_equal_tpr(p, y, labels["race"], folds, share),
+        "context_norms": context_norm_flags(p, context, share),
+    }
+
+
 def school_context(df):
     quartile = pd.qcut(df["X2FLCH2_I"], 4, labels=["Q1 (low FRL)", "Q2", "Q3", "Q4 (high FRL)"])
     return quartile.astype(str).replace("nan", "Missing").to_numpy()
@@ -140,12 +150,7 @@ def main():
         assert (preds["CHILDID"].to_numpy() == df["CHILDID"].to_numpy()).all()
         p = preds[f"p_{model}"].to_numpy()
 
-        decisions = {
-            "single_threshold": audit.flag_top(p, share),
-            "equal_tpr_poverty": cross_fitted_equal_tpr(p, y, labels["poverty"], folds, share),
-            "equal_tpr_race": cross_fitted_equal_tpr(p, y, labels["race"], folds, share),
-            "context_norms": context_norm_flags(p, context, share),
-        }
+        decisions = make_decisions(p, y, labels, folds, context, share)
         for strategy, flags in decisions.items():
             row = {"model": model, "strategy": strategy, "selected_share": flags.mean(),
                    "gifted_found": int(y[flags].sum()), "tpr": flags[y == 1].mean(),

@@ -93,17 +93,17 @@ def static_columns():
 # Model
 # ---------------------------------------------------------------------------
 class GRUClassifier(nn.Module):
-    def __init__(self, sequence_dim, static_dim):
+    def __init__(self, sequence_dim, static_dim, hidden=HIDDEN, dropout=DROPOUT):
         super().__init__()
-        self.gru = nn.GRU(sequence_dim, HIDDEN, batch_first=True)
+        self.gru = nn.GRU(sequence_dim, hidden, batch_first=True)
         self.use_static = static_dim > 0
-        head_in = HIDDEN
+        head_in = hidden
         if self.use_static:
-            self.static_net = nn.Sequential(nn.Linear(static_dim, HIDDEN), nn.ReLU(),
-                                            nn.Dropout(DROPOUT))
-            head_in += HIDDEN
-        self.head = nn.Sequential(nn.Linear(head_in, HIDDEN), nn.ReLU(), nn.Dropout(DROPOUT),
-                                  nn.Linear(HIDDEN, 1))
+            self.static_net = nn.Sequential(nn.Linear(static_dim, hidden), nn.ReLU(),
+                                            nn.Dropout(dropout))
+            head_in += hidden
+        self.head = nn.Sequential(nn.Linear(head_in, hidden), nn.ReLU(), nn.Dropout(dropout),
+                                  nn.Linear(hidden, 1))
 
     def forward(self, sequence, static):
         _, last_hidden = self.gru(sequence)
@@ -117,11 +117,14 @@ def to_tensors(*arrays):
     return [torch.as_tensor(a, dtype=torch.float32, device=DEVICE) for a in arrays]
 
 
-def train_one(seq_tr, st_tr, y_tr, seq_va, st_va, y_va, use_static, seed):
+def train_one(seq_tr, st_tr, y_tr, seq_va, st_va, y_va, use_static, seed,
+              hidden=HIDDEN, dropout=DROPOUT, weight_decay=WEIGHT_DECAY):
+    """Train one GRU with early stopping; returns (model, epochs, best validation loss)."""
     torch.manual_seed(seed)
     np.random.seed(seed)
-    model = GRUClassifier(seq_tr.shape[2], st_tr.shape[1] if use_static else 0).to(DEVICE)
-    optimizer = torch.optim.Adam(model.parameters(), lr=LEARNING_RATE, weight_decay=WEIGHT_DECAY)
+    model = GRUClassifier(seq_tr.shape[2], st_tr.shape[1] if use_static else 0,
+                          hidden, dropout).to(DEVICE)
+    optimizer = torch.optim.Adam(model.parameters(), lr=LEARNING_RATE, weight_decay=weight_decay)
     loss_fn = nn.BCEWithLogitsLoss()
     seq_tr, st_tr, y_tr, seq_va, st_va, y_va = to_tensors(seq_tr, st_tr, y_tr, seq_va, st_va, y_va)
 
@@ -148,7 +151,7 @@ def train_one(seq_tr, st_tr, y_tr, seq_va, st_va, y_va, use_static, seed):
                 break
     model.load_state_dict(best_state)
     model.eval()
-    return model, epoch + 1
+    return model, epoch + 1, best_loss
 
 
 def predict(model, sequence, static):
@@ -194,6 +197,29 @@ def main():
     print(format_summary(combined).to_string())
 
 
+def fold_data(df, raw_sequence, groups, fold, train, test, static_numeric, categorical):
+    """Split a training fold into fit/validation schools and build model-ready arrays.
+
+    Returns (fit, val, fit arrays, val arrays, test arrays); each arrays item is
+    (sequence, static). Scaling and imputation are fit on the fit part only.
+    """
+    inner = GroupShuffleSplit(n_splits=1, test_size=VALIDATION_SHARE,
+                              random_state=C.RANDOM_SEED + fold)
+    fit_idx, val_idx = next(inner.split(train, groups=groups[train]))
+    fit, val = train[fit_idx], train[val_idx]
+
+    scaler = SequenceScaler().fit(raw_sequence[fit])
+    static_prep = preprocessor(static_numeric, categorical, scale=True)
+    static_prep.fit(df.iloc[fit][static_numeric + categorical])
+
+    def arrays(idx):
+        st = static_prep.transform(df.iloc[idx][static_numeric + categorical])
+        st = st.toarray() if hasattr(st, "toarray") else st
+        return scaler.transform(raw_sequence[idx]), st.astype(np.float32)
+
+    return fit, val, arrays(fit), arrays(val), arrays(test)
+
+
 def cross_validate_gru(df, variants, static_numeric, categorical, verbose=True):
     """Out-of-fold GRU predictions on the shared school-grouped folds.
 
@@ -206,27 +232,14 @@ def cross_validate_gru(df, variants, static_numeric, categorical, verbose=True):
     oof = {name: np.full(len(df), np.nan) for name in variants}
     rows = []
     for fold, (train, test) in enumerate(make_folds(df)):
-        inner = GroupShuffleSplit(n_splits=1, test_size=VALIDATION_SHARE,
-                                  random_state=C.RANDOM_SEED + fold)
-        fit_idx, val_idx = next(inner.split(train, groups=groups[train]))
-        fit, val = train[fit_idx], train[val_idx]
-
-        scaler = SequenceScaler().fit(raw_sequence[fit])
-        static_prep = preprocessor(static_numeric, categorical, scale=True)
-        static_prep.fit(df.iloc[fit][static_numeric + categorical])
-
-        def arrays(idx):
-            st = static_prep.transform(df.iloc[idx][static_numeric + categorical])
-            st = st.toarray() if hasattr(st, "toarray") else st
-            return scaler.transform(raw_sequence[idx]), st.astype(np.float32)
-
-        (seq_fit, st_fit), (seq_val, st_val), (seq_test, st_test) = arrays(fit), arrays(val), arrays(test)
+        fit, val, (seq_fit, st_fit), (seq_val, st_val), (seq_test, st_test) = fold_data(
+            df, raw_sequence, groups, fold, train, test, static_numeric, categorical)
 
         for name, use_static in variants.items():
             probabilities, epochs = [], []
             for seed in SEEDS:
-                model, n_epochs = train_one(seq_fit, st_fit, y[fit], seq_val, st_val, y[val],
-                                            use_static, seed)
+                model, n_epochs, _ = train_one(seq_fit, st_fit, y[fit], seq_val, st_val, y[val],
+                                               use_static, seed)
                 probabilities.append(predict(model, seq_test, st_test))
                 epochs.append(n_epochs)
             p = np.mean(probabilities, axis=0)
